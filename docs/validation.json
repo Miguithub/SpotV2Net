@@ -1,0 +1,15 @@
+{
+  "review_date": "2026-11-27",
+  "scope": "default branch files and imported notebook snapshots",
+  "method": "JSON format and Python AST parsing; standard one-line notebook magics excluded from AST",
+  "full_dataset_execution": false,
+  "files": [
+    {
+      "repo": "SpotV2Net",
+      "path": "SpotV2Net_1m_.ipynb",
+      "checked": 27,
+      "skipped": [],
+      "errors": []
+    }
+  ]
+}

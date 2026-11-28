@@ -1,0 +1,7 @@
+# Dependency inventory; use the selected notebook setup cell for its exact environment.
+# Optional model families may require only a subset. No single environment lock is claimed.
+matplotlib
+numpy
+pandas
+requests
+seaborn
