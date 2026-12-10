@@ -1,7 +1,8 @@
-# Dependency inventory; use the selected notebook setup cell for its exact environment.
-# Optional model families may require only a subset. No single environment lock is claimed.
-matplotlib
-numpy
-pandas
-requests
-seaborn
+# Versiones base fijadas desde el registro de entorno de Colab del usuario (nov-2026).
+# El resto queda con versión mínima. Para congelar una corrida: !pip freeze > requirements-lock.txt
+numpy==2.4.6
+pandas==2.2.3
+pyarrow==23.0.1
+matplotlib==3.10.0
+seaborn>=0.13
+requests>=2.31

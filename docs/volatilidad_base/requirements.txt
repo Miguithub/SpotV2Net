@@ -1,0 +1,8 @@
+# Entorno fijado del pipeline de volatilidad base (Python 3.12.14), tal como se ejecutó el 1-dic-2026
+numpy==2.5.5
+pandas==3.1.2
+pyarrow==26.0.1
+scipy==1.18.1
+arch==9.0.0
+statsmodels==0.15.0
+matplotlib==3.11.2

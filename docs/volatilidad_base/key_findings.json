@@ -1,0 +1,17 @@
+{
+  "rows": 113184000,
+  "source_bytes": 5490398195,
+  "regimes": 28,
+  "structural_breaks": 27,
+  "source_gaps": 0,
+  "reference_models": 172,
+  "model_attempts": 236,
+  "model_accepted": 236,
+  "derived_files": 43,
+  "derived_rows": 113184000,
+  "derived_bytes": 3795539976,
+  "retained_fraction_subset": 0.8809160383173951,
+  "minimum_rv_preserved": 0.9546229620674969,
+  "minimum_semivariance_preserved": 0.9544019954999636,
+  "minimum_fourth_raw_moment_preserved": 0.9928354734104228
+}
