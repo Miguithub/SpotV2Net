@@ -1,53 +1,53 @@
-# SpotV2Net: preparación y volatilidad de BTC, ETH y SOL
+# SpotV2Net: BTC, ETH, and SOL data preparation and volatility
 
 > EN: Data preparation and volatility exploration for BTC, ETH and SOL at 1-minute and 1-second frequency; includes the full pre-experimental volatility study (113M prices, GARCH persistence, structural breaks).
 
-Repositorio de la etapa 2025 de la línea de volatilidad: carga y preparación de series por activo, primeras estimaciones Fourier de volatilidad spot y variantes con wavelets. También contiene el análisis preexperimental de volatilidad que funciona como punto de partida de los experimentos posteriores.
+This repository covers the 2025 stage of the volatility research: loading and preparing series by asset, initial Fourier estimates of spot volatility, and wavelet-based variants. It also contains the pre-experimental volatility analysis that informed subsequent experiments.
 
-**Pregunta:** ¿qué representación de la volatilidad intradía de criptoactivos sirve como insumo para una red de pronóstico de volatilidad spot?
+**Question:** Which representation of intraday cryptoasset volatility is suitable as an input to a spot volatility forecasting network?
 
-## Resultado clave: volatilidad base de BTCUSDT a 1 s ([`docs/volatilidad_base/`](docs/volatilidad_base/README.md))
+## Key result: baseline BTCUSDT volatility at 1 s ([`docs/volatilidad_base/`](docs/volatilidad_base/README.md))
 
-| Horizonte | Retornos cero | Curtosis excedente | GARCH ρ mediana | ACF(1) del residuo |
+| Horizon | Zero returns | Excess kurtosis | Median GARCH ρ | Residual ACF(1) |
 |---:|---:|---:|---:|---:|
-| 1 s | 45,3 % | 726,8 | 0,99966 | 0,120 |
-| 10 s | 18,4 % | 98,6 | ≈ 1 | 0,097 |
-| 15 s | 14,0 % | 94,7 | ≈ 1 | 0,079 |
+| 1 s | 45.3% | 726.8 | 0.99966 | 0.120 |
+| 10 s | 18.4% | 98.6 | ≈ 1 | 0.097 |
+| 15 s | 14.0% | 94.7 | ≈ 1 | 0.079 |
 
-- La firma de volatilidad (RV 1 s / RV 15 s) es 0,72: el ruido de microestructura sesga la medición a 1 s.
-- GARCH normal obtuvo menor QLIKE que GARCH-t y GJR-t en los 8 meses diagnósticos.
-- Se proponen 27 regímenes de varianza, de los cuales 16 resisten la sensibilidad a la penalización. Los rechazos de estabilidad de la varianza crecen del 1,1 % al 37,9 % al pasar de ventanas de 7 a 90 días.
+- The volatility signature ratio (1 s RV / 15 s RV) is 0.72: market microstructure noise biases the 1-second measurement.
+- Gaussian GARCH achieved lower QLIKE than GARCH-t and GJR-t in all eight diagnostic months.
+- The analysis proposes 27 variance regimes, 16 of which are robust to changes in the penalty. The variance stability rejection rate rises from 1.1% to 37.9% as the window expands from 7 to 90 days.
 
 **Stack:** Python · pandas · NumPy · PyArrow · arch · statsmodels · Matplotlib
 
-## Proceso
+## Workflow
 
-| Fecha (edición) | Etapa |
+| Date (revision) | Stage |
 |---|---|
-| ago-2025 | `SpotV2Net_1m_.ipynb` (rama `SV2N_min_g`): carga de series BTC, ETH y SOL a 1 min |
-| sep–oct 2025 | Estimador Fourier (Mancino-Mariotti-Toscano) y versiones a 1 s, que continúan en [fourier](https://github.com/Miguithub/fourier) |
-| ene-2026 | Ramas `log_vol_wlt` y `FV2`: proxy de volatilidad wavelet a 10 y 15 s sin leakage (`shift(1)`) y volatilidad Fourier por niveles de frecuencia, que continúan en [Wavelets](https://github.com/Miguithub/Wavelets) |
-| 1-dic-2026 | Volatilidad base sobre 113 M de precios (abr-2023 → oct-2026) |
+| Aug 2025 | `SpotV2Net_1m_.ipynb` (`SV2N_min_g` branch): load 1-minute BTC, ETH, and SOL series |
+| Sep–Oct 2025 | Fourier estimator (Mancino–Mariotti–Toscano) and 1-second variants, continued in [fourier](https://github.com/Miguithub/fourier) |
+| Jan 2026 | `log_vol_wlt` and `FV2` branches: lagged wavelet volatility proxy at 10 and 15 s (`shift(1)`) and Fourier volatility by frequency level, continued in [Wavelets](https://github.com/Miguithub/Wavelets) |
+| Dec 1, 2026 | Baseline volatility analysis on 113 million prices (Apr 2023 → Oct 2026) |
 
-## Estructura
+## Repository structure
 
-| Archivo | Función |
+| File | Purpose |
 |---|---|
-| `SpotV2Net_1m_.ipynb` | Carga y preparación de series por activo (rama `SP2N_min_g0`) |
-| `docs/volatilidad_base/` | Copia del análisis preexperimental (versión canónica en [fourier](https://github.com/Miguithub/fourier/tree/main/docs/volatilidad_base)) |
+| `SpotV2Net_1m_.ipynb` | Load and prepare series by asset (available on `main` and `SP2N_min_g0`) |
+| `docs/volatilidad_base/` | Copy of the pre-experimental analysis (canonical version in [fourier](https://github.com/Miguithub/fourier/tree/main/docs/volatilidad_base)) |
 
-## Ramas
+## Branches
 
-| Rama | Contenido |
+| Branch | Contents |
 |---|---|
-| `main` | Esta presentación y la volatilidad base |
-| `SP2N_min_g0` | Notebook de preparación a 1 min |
-| `SV2N_min_g` | Versión original del notebook (ago-2025) |
-| `log_vol_wlt` | Volatilidad wavelet a 10 y 15 s, sin leakage |
-| `FV2` | Volatilidad Fourier por niveles de frecuencia agregados |
+| `main` | This overview, the 1-minute data preparation notebook, and the baseline volatility analysis |
+| `SP2N_min_g0` | 1-minute data preparation notebook |
+| `SV2N_min_g` | Original notebook (Aug 2025) |
+| `log_vol_wlt` | Lagged wavelet volatility proxy at 10 and 15 s |
+| `FV2` | Fourier volatility across aggregated frequency levels |
 
-## Reproducir
+## Reproduction
 
-1. Abrir el notebook de la rama elegida en Colab y adaptar las rutas `1mbtc.parquet`, `1meth.parquet` y `1msol.parquet`.
+1. Open the notebook from the selected branch in Colab. It mounts Drive at `/content/drive`. Adjust the paths for `1mbtc.parquet`, `1meth.parquet`, and `1msol.parquet`.
 2. `pip install -r requirements.txt`.
-3. Comprobar esquema, frecuencia y orden temporal antes de ejecutar los bloques de preparación.
+3. Verify the schema, sampling frequency, and chronological order before running the preparation blocks. The repository documents the GARCH results separately under `docs/volatilidad_base/`.
